@@ -29,14 +29,15 @@ function istNacht() {
 //        Daraus wird die Fläche hinter der Navigation, sobald man auf Unterseiten scrollt.
 // klareSchrift: true = für sehr unruhige Fotos: hinter Titel (links) und Schwerpunkten (rechts) wird das Foto
 //        weichgezeichnet (nicht milchig), die Schrift bekommt einen dichteren Schein und der Titel ist weniger blass.
+//        Nachts wird das Foto hinter dem Titel zusätzlich weich abgedunkelt (z. B. Wermut, Frauenmantel mit Perlen).
 // Ohne JavaScript zeigt die Seite das Foto aus dem <noscript> im HTML.
 const fotos = [
   // Eigene Fotos von Sharleena
   { datei: "winde", x: "54%", y: "38%", ton: "#ad95a7", oben: "#dacbd3", vertraeumt: true, nur: "tag" },
   { datei: "sternbluete", x: "57%", y: "45%", ton: "#858686", oben: "#bcb8b6", vertraeumt: true, nur: "tag" },
   { datei: "schlauchpflanze", x: "55%", y: "45%", ton: "#95786f", oben: "#c8b4ae", vertraeumt: true, nur: "tag", klareSchrift: true },
-  { datei: "wermut", x: "50%", y: "45%", ton: "#7b8a75", oben: "#555e52", vertraeumt: true, nur: "nacht", wenigNebel: true, fliessend: true },
-  { datei: "frauenmantel-perlen", x: "48%", y: "48%", ton: "#252c1a", oben: "#242a1e", vertraeumt: true, nur: "nacht", wenigNebel: true, fliessend: true },
+  { datei: "wermut", x: "50%", y: "45%", ton: "#7b8a75", oben: "#555e52", vertraeumt: true, nur: "nacht", wenigNebel: true, fliessend: true, klareSchrift: true },
+  { datei: "frauenmantel-perlen", x: "48%", y: "48%", ton: "#252c1a", oben: "#242a1e", vertraeumt: true, nur: "nacht", wenigNebel: true, fliessend: true, klareSchrift: true },
   { datei: "distel", x: "48%", y: "45%", ton: "#151613", oben: "#222321", vertraeumt: true, nur: "nacht", fliessend: true },
 ];
 const buehne = document.querySelector(".buehne");

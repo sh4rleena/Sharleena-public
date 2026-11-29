@@ -658,6 +658,43 @@ a:hover {
   }
 }
 
+/* Nachts bei unruhigen Fotos (Wermut, Frauenmantel mit Perlen): Die helle Schrift hellt das Foto nur auf
+   («screen») – auf hellem Grund sieht man sie kaum. Deshalb wird das Foto hinter dem Titel
+   weich abgedunkelt, wie ein Schatten ohne Kante. Liegt unter Milchglas und Wolken und bleibt
+   auch beim Darüberfahren, damit der Titel immer lesbar ist. Nur auf der Startseite (nur dort steht der Titel). */
+/* (klare-schrift steht direkt auf <html>, startseite auf <body>) */
+.klare-schrift .startseite .buehne {
+  /* links in der Mitte, wo der Titel steht: ein Kern bleibt gleich dunkel, dann läuft es weich aus */
+  --titel-schatten: radial-gradient(ellipse 46% 42% at 10% 50%, rgb(28 27 29 / 0.62) 0%, rgb(28 27 29 / 0.62) 35%, transparent 100%);
+}
+
+:root.klare-schrift[data-theme="dark"] .startseite .buehne::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--titel-schatten);
+  pointer-events: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root.klare-schrift:not([data-theme="light"]) .startseite .buehne::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--titel-schatten);
+    pointer-events: none;
+  }
+}
+
+/* Auf dem Handy steht der Titel oben in der Mitte – dort abdunkeln */
+@media (max-width: 52rem), (max-height: 34rem) {
+  .klare-schrift .startseite .buehne {
+    --titel-schatten: radial-gradient(ellipse 75% 22% at 50% 28%, rgb(28 27 29 / 0.62) 0%, rgb(28 27 29 / 0.62) 35%, transparent 100%);
+  }
+}
+
 /* Manche Fotos ganz ohne milchigen Schleier – nur die Nebelschwaden bleiben */
 .buehne.ohne-milch .milch {
   display: none;
@@ -782,6 +819,17 @@ a:hover {
 /* Sehr unruhiges Foto: Titel weniger blass, damit er lesbar bleibt (nur am Tag nötig) */
 .klare-schrift .titel-start {
   opacity: 0.75;
+}
+
+/* Nachts (Wermut, Frauenmantel mit Perlen): auf dem abgedunkelten Grund etwas deutlicher als sonst nachts (0.7) */
+:root.klare-schrift[data-theme="dark"] .titel-start {
+  opacity: 0.85;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root.klare-schrift:not([data-theme="light"]) .titel-start {
+    opacity: 0.85;
+  }
 }
 
 /* Rechts in der Mitte: die drei Schwerpunkte, 20 % grösser als das Menü */
@@ -972,11 +1020,11 @@ body:not(.startseite) .site-footer {
    alles ohne Scrollen auf den Bildschirm passt:
    - Breite: drei Kreise plus mindestens 3rem Abstand zwischen und neben ihnen
      (100vw = ganze Bildschirmbreite)
-   - Höhe: Bildschirmhöhe minus Kopf und Fuss (100dvh = ganze Bildschirmhöhe),
+   - Höhe: Bildschirmhöhe minus Kopf, Fuss, Ablauf-Link und «Termin buchen» (100dvh = ganze Bildschirmhöhe),
      geteilt durch 1.15, weil der mittlere Kreis tiefer steht
    Nie kleiner als 9rem, damit die Schrift im Kreis Platz hat. */
 .kreis-platz {
-  --groesse: clamp(9rem, min((100vw - 17rem) / 3, (100dvh - 13.5rem) / 1.15), 40rem);
+  --groesse: clamp(9rem, min((100vw - 17rem) / 3, (100dvh - 17rem) / 1.15), 40rem);
   flex: none;
   width: var(--groesse);
 }
@@ -997,7 +1045,7 @@ body:not(.startseite) .site-footer {
   /* Untereinander: drei Kreise, die sich am weichen Rand etwas überlappen
      (Höhe = 2.76 × Grösse), damit sie auch auf dem Handy ohne Scrollen passen */
   .kreis-platz:nth-child(n) {
-    --groesse: clamp(9rem, min(92vw, (100dvh - 18rem) / 2.76), 40rem);
+    --groesse: clamp(9rem, min(92vw, (100dvh - 21.5rem) / 2.76), 40rem);
     margin-top: calc(var(--groesse) * -0.12);
   }
 
@@ -1420,6 +1468,21 @@ body:not(.startseite) .site-footer {
 
 .ablauf-link button:hover {
   color: var(--akzent);
+}
+
+/* ---------- Angebot: «Termin buchen» unter dem Ablauf-Link ----------
+   Im gleichen hellen Rosa wie die Kreise (wie der Button in den Pop-ups) */
+.angebot-aktion {
+  margin: 1rem 0 0;
+  text-align: center;
+  --button-grund: var(--kreis-rosa);
+  --button-text: var(--kreis-text);
+  --button-rand: var(--kreis-rosa);
+}
+
+/* Nachts: weicher dunkler Schein wie im Kreis, damit die helle Schrift lesbar bleibt */
+.angebot-aktion .button {
+  text-shadow: var(--kreis-schein);
 }
 
 /* ---------- Ablauf: nummerierte Schritte ---------- */
