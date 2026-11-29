@@ -621,17 +621,41 @@ a:hover {
   inset: 0;
 }
 
-/* Weichzeichnung links hinter den Schwerpunkten – NICHT milchig: das Foto wird dort
-   nur unscharf, Farbe und Helligkeit bleiben. Läuft ohne Kante zur Mitte hin aus. */
-.buehne.nebel-links::after {
+/* Sehr unruhige Fotos (klareSchrift in js/main.js): links hinter dem Titel und rechts hinter
+   den Schwerpunkten wird das Foto weichgezeichnet – NICHT milchig: Farbe und Helligkeit bleiben,
+   nur das Muster wird ruhig. Läuft ohne Kante zur Mitte hin aus, die Mitte bleibt scharf. */
+.klare-schrift .buehne::after {
   content: "";
   position: absolute;
   inset: 0;
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(26px);  /* stark genug, dass die Flecken im Muster ineinanderfliessen */
   mask-image:
-    radial-gradient(ellipse 34% 42% at 6% 46%, #000 0%, transparent 100%),
-    linear-gradient(to right, #000 0%, transparent 30%);
+    radial-gradient(ellipse 38% 40% at 4% 50%, #000 0%, transparent 100%),
+    /* rechts: Kern voll weichgezeichnet (bis zur Hälfte), erst dann auslaufen –
+       so liegen alle drei Schwerpunkte ganz auf ruhigem Grund */
+    radial-gradient(ellipse 44% 38% at 100% 50%, #000 0%, #000 50%, transparent 100%);
   pointer-events: none;
+}
+
+/* Milchglas und Wolken liegen ÜBER dieser Weichzeichnung: so ziehen die Wolken dort
+   genauso vorbei und lichten sich beim Darüberfahren wie überall sonst */
+.klare-schrift .milch,
+.klare-schrift .schwaden {
+  z-index: 1;
+}
+
+/* Wo die Maus ist, wird die Weichzeichnung langsam schwächer – das Foto wird dort schärfer,
+   wie in der Mitte. Nicht ganz scharf (30 % bleiben), damit die Schrift lesbar bleibt.
+   Die Stelle gleitet mit derselben Verzögerung hinter der Maus her wie der klare Fleck.
+   Nur in Browsern, die Masken verrechnen können (sonst wäre alles weichgezeichnet). */
+@supports (mask-composite: intersect) {
+  .klare-schrift .buehne::after {
+    mask-image:
+      radial-gradient(ellipse 24% 32% at calc(50% + var(--maus-x) * 100%) calc(50% + var(--maus-y) * 100%), rgb(0 0 0 / 0.3) 0%, #000 100%),
+      radial-gradient(ellipse 38% 40% at 4% 50%, #000 0%, transparent 100%),
+      radial-gradient(ellipse 44% 38% at 100% 50%, #000 0%, #000 50%, transparent 100%);
+    mask-composite: intersect, add, add; /* (links + rechts), dann die Maus-Stelle herausnehmen */
+  }
 }
 
 /* Manche Fotos ganz ohne milchigen Schleier – nur die Nebelschwaden bleiben */
@@ -753,6 +777,11 @@ a:hover {
     mix-blend-mode: screen;
     opacity: 0.7;
   }
+}
+
+/* Sehr unruhiges Foto: Titel weniger blass, damit er lesbar bleibt (nur am Tag nötig) */
+.klare-schrift .titel-start {
+  opacity: 0.75;
 }
 
 /* Rechts in der Mitte: die drei Schwerpunkte, 20 % grösser als das Menü */
