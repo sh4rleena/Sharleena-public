@@ -73,12 +73,13 @@ function fotoZeigen(foto) {
   } catch (fehler) {}
 }
 
-function zufaelligesFoto() {
+// ohne = Name eines Fotos, das diesmal nicht kommen soll (z. B. "wermut" beim ersten Foto in der Nacht)
+function zufaelligesFoto(ohne) {
   let letztes = null;
   try {
     letztes = localStorage.getItem("foto");
   } catch (fehler) {}
-  const passend = fotos.filter(passtZumModus);
+  const passend = fotos.filter((foto) => passtZumModus(foto) && foto.datei !== ohne);
   // Nicht zweimal hintereinander dasselbe Foto
   const moeglich = passend.filter((foto) => foto.datei !== letztes);
   const auswahl = moeglich.length ? moeglich : passend;
@@ -103,13 +104,18 @@ function ersterBesuch() {
   }
 }
 
-// Erste Seite eines Besuchs: immer die Sternblüte (sie gibt es nur am Tag; nachts wie bisher).
+// Erste Seite eines Besuchs: am Tag immer die Sternblüte,
+// in der Nacht ein zufälliges Nachtfoto, aber nie der Wermut (der kommt erst später wieder zufällig).
 // Startseite danach: jedes Mal ein neues Foto.
 // Unterseiten: dasselbe Foto wie zuletzt, damit es beim Klicken durchs Menü ruhig bleibt.
 function fotoWaehlen() {
-  const sternbluete = fotos.find((foto) => foto.datei === "sternbluete");
-  if (ersterBesuch() && sternbluete && passtZumModus(sternbluete)) {
-    fotoZeigen(sternbluete);
+  if (ersterBesuch()) {
+    const sternbluete = fotos.find((foto) => foto.datei === "sternbluete");
+    if (sternbluete && passtZumModus(sternbluete)) {
+      fotoZeigen(sternbluete);
+    } else {
+      zufaelligesFoto("wermut");
+    }
     return;
   }
   if (!document.body.classList.contains("startseite")) {
