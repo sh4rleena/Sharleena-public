@@ -1737,8 +1737,14 @@ address {
    Nur für Menschen, die Bewegung NICHT abgeschaltet haben.
    Bei «prefers-reduced-motion: reduce» bewegt sich nichts.
    Alles ist langsam, damit die Seite ruhig bleibt.
+
+   VORLÄUFIG AUSGESCHALTET (Dezember 2026, von Sharleena gewünscht –
+   spart Strom). «not all» heisst: dieser Block gilt nie.
+   Wieder einschalten: «not all» ersetzen durch
+   «(prefers-reduced-motion: no-preference)» und in js/main.js
+   BEWEGUNG_AN auf true setzen.
    ========================================================== */
-@media (prefers-reduced-motion: no-preference) {
+@media not all {
   html {
     scroll-behavior: smooth;
   }

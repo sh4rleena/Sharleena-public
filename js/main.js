@@ -170,9 +170,12 @@ geraetDunkel.addEventListener("change", () => {
 // Nur mit Maus und nur, wenn Bewegung nicht abgeschaltet ist.
 // Die Werte landen nur auf dem Hintergrund (.buehne): Dort nutzen sie klarer Fleck, Nebelöffnung
 // und Schwaden. So muss der Browser nicht bei jeder Bewegung die ganze Seite neu berechnen.
+// Hauptschalter für alle Bewegungen: false = alles steht still (spart Strom).
+// Zum Wiedereinschalten: true – und in css/style.css den Animations-Block wieder einschalten.
+const BEWEGUNG_AN = false;
 const bewegungOk = window.matchMedia("(prefers-reduced-motion: no-preference) and (pointer: fine)");
 
-if (buehne && bewegungOk.matches) {
+if (buehne && BEWEGUNG_AN && bewegungOk.matches) {
   let wartet = false;
   window.addEventListener("pointermove", (ereignis) => {
     if (wartet) return;
@@ -240,7 +243,7 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener("click", (ereignis) => {
     ereignis.preventDefault();
     ziel.open = true;
-    ziel.scrollIntoView({ behavior: ruhig.matches ? "auto" : "smooth", block: "start" });
+    ziel.scrollIntoView({ behavior: BEWEGUNG_AN && !ruhig.matches ? "smooth" : "auto", block: "start" });
     ziel.querySelector("summary").focus({ preventScroll: true }); // Tastatur-Fokus mitnehmen
   });
 });
